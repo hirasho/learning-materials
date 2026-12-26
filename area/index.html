@@ -18,20 +18,28 @@ a{color:#244c3b}h1{margin:12px 0;font-size:clamp(25px,5vw,36px)}p{line-height:1.
 svg text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#242a31;font-size:11px}
 .answer-section{background:#fff;border-radius:14px;padding:20px 24px;margin-top:25px}
 .answer-section summary{cursor:pointer;font-weight:650}
+#second-sheet{margin-top:36px}body.print-set-1 #second-sheet,body.print-set-2 #first-sheet{display:none}
 .answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.answer{border-bottom:1px solid #ddd;padding:10px 2px;font-size:14px}
 @media(max-width:850px){.sheet{transform-origin:top left;width:210mm;max-width:none;zoom:.75}.answer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
 @page{size:A4 portrait;margin:0}
-@media print{html,body{background:white}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+@media print{html,body{background:white}#second-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
 </style></head><body><main>
 <div class="screen-only"><a href="../">← 教材置き場</a><h1>小5 面積の練習プリント</h1>
 <p class="muted">正方形・長方形・平行四辺形・三角形・台形・ひし形。1回12問、A4縦1ページ（3列×4行）。</p>
-<h2>第1回：基本の面積</h2><p>必要な長さだけが書かれた、公式をそのまま使う問題です。</p>
-<div class="actions"><button class="btn" onclick="window.print()">第1回を印刷／PDF保存</button></div></div>
-<section class="sheet" aria-label="第1回の問題プリント"><div class="sheet-heading"><h2>小5　面積の練習 ①</h2><span>名前：____________________</span></div>
+<h2>第2回：回転した図形</h2><p>図形を大きく傾けました。底辺や高さの向きを確かめて計算しましょう。</p>
+<div class="actions"><button class="btn" onclick="printSet(2)">第2回を印刷／PDF保存</button></div>
+<h2>第1回：基本の面積</h2><p>公式をそのまま使う問題です。</p>
+<div class="actions"><button class="btn" onclick="printSet(1)">第1回を印刷／PDF保存</button></div></div>
+<section class="sheet" id="first-sheet" aria-label="第1回の問題プリント"><div class="sheet-heading"><h2>小5　面積の練習 ①</h2><span>名前：____________________</span></div>
 <p class="instructions">図の長さを使って、面積を求めましょう。答えには単位も書きましょう。</p>
 <div class="questions" id="questions"></div></section>
 <section class="answer-section screen-only"><details><summary>第1回の答えを開く</summary><div class="answer-grid" id="answers"></div></details></section>
+<section class="sheet" id="second-sheet" aria-label="第2回の問題プリント">
+<div class="sheet-heading"><h2>小5　面積の練習 ②（回転）</h2><span>名前：____________________</span></div>
+<p class="instructions">図の向きに注意して、面積を求めましょう。点線は高さまたは対角線です。</p>
+<div class="questions" id="questions2"></div></section>
+<section class="answer-section screen-only"><details><summary>第2回の答えを開く</summary><div class="answer-grid" id="answers2"></div></details></section>
 </main>
 <script>
 const items=[
@@ -56,4 +64,55 @@ return '<svg class="diagram" viewBox="0 0 200 130" role="img" aria-label="'+kind
 const formula=(k,p)=>k==='正方形'?p.s+' × '+p.s:k==='長方形'?p.w+' × '+p.h:k==='平行四辺形'?p.b+' × '+p.h:k==='三角形'?p.b+' × '+p.h+' ÷ 2':k==='台形'?'('+p.top+' ＋ '+p.bottom+') × '+p.h+' ÷ 2':p.d1+' × '+p.d2+' ÷ 2';
 document.getElementById('questions').innerHTML=items.map(([k,p],i)=>'<article class="question"><h3>'+(i+1)+'. '+k+'</h3>'+figure(k,p)+'<div class="formula">式：</div><div class="result">答え：________ cm²</div></article>').join('');
 document.getElementById('answers').innerHTML=items.map(([k,p,a],i)=>'<div class="answer"><strong>'+(i+1)+'. '+a+' cm²</strong><br>'+formula(k,p)+'</div>').join('');
+
+const items2=[
+['平行四辺形',{b:9,h:5},45],['台形',{top:5,bottom:11,h:6},48],['長方形',{w:12,h:4},48],
+['三角形',{b:12,h:7},42],['ひし形',{d1:12,d2:8},48],['正方形',{s:7},49],
+['台形',{top:7,bottom:13,h:5},50],['三角形',{b:9,h:8},36],['平行四辺形',{b:11,h:4},44],
+['長方形',{w:9,h:7},63],['正方形',{s:8},64],['ひし形',{d1:10,d2:14},70]];
+const angles=[-55,73,43,-112,37,28,-68,53,113,-37,64,-57];
+// 図形と補助線をまとめて回転する。寸法ラベルの文字だけは水平のまま表示。
+function rotatedFigure(kind,p,angle){
+ const rad=angle*Math.PI/180, scale=.76, cx=100,cy=65;
+ const tr=([x,y])=>[cx+scale*((x-cx)*Math.cos(rad)-(y-cy)*Math.sin(rad)),
+                       cy+scale*((x-cx)*Math.sin(rad)+(y-cy)*Math.cos(rad))];
+ const line=(a,b,dash=false)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#242a31" stroke-width="'+(dash?1:1.7)+'"'+(dash?' stroke-dasharray="3 3"':'')+'/>';
+ const ptxt=(a,text)=>{let q=tr(a);return '<text x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round">'+text+'</text>';};
+ const poly=(pts)=>'<polygon points="'+pts.map(a=>tr(a).map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="none" stroke="#242a31" stroke-width="1.7"/>';
+ const seg=(a,b,dash=false)=>line(tr(a),tr(b),dash);
+ // 基準図で辺の外側にある寸法ラベルを、図とともに位置変換する。
+ let pts=[], extra='',labels='';
+ const mark=(a,b,c)=>{extra+=seg(a,b)+seg(b,c);};
+ if(kind==='正方形'){
+  pts=[[65,30],[135,30],[135,100],[65,100]];
+  labels+=ptxt([100,19],p.s+'cm')+ptxt([51,65],p.s+'cm');
+ }else if(kind==='長方形'){
+  pts=[[42,38],[158,38],[158,92],[42,92]];
+  labels+=ptxt([100,26],p.w+'cm')+ptxt([27,65],p.h+'cm');
+ }else if(kind==='平行四辺形'){
+  pts=[[35,93],[143,93],[165,37],[57,37]];
+  extra+=seg([57,37],[57,93],true);
+  mark([57,85],[65,85],[65,93]);
+  labels+=ptxt([91,106],p.b+'cm')+ptxt([70,65],p.h+'cm');
+ }else if(kind==='三角形'){
+  pts=[[35,93],[165,93],[82,31]];
+  extra+=seg([82,31],[82,93],true);
+  mark([82,85],[90,85],[90,93]);
+  labels+=ptxt([108,105],p.b+'cm')+ptxt([94,62],p.h+'cm');
+ }else if(kind==='台形'){
+  pts=[[35,93],[165,93],[132,37],[70,37]];
+  extra+=seg([70,37],[70,93],true);
+  mark([70,85],[78,85],[78,93]);
+  labels+=ptxt([100,106],p.bottom+'cm')+ptxt([101,26],p.top+'cm')+ptxt([84,64],p.h+'cm');
+ }else if(kind==='ひし形'){
+  pts=[[100,19],[157,65],[100,111],[43,65]];
+  extra+=seg([43,65],[157,65],true)+seg([100,19],[100,111],true);
+  labels+=ptxt([126,52],p.d1+'cm')+ptxt([86,91],p.d2+'cm');
+ }
+ return '<svg class="diagram" viewBox="0 0 200 130" role="img" aria-label="回転した'+kind+'の図。長さは図中に記載">'+poly(pts)+extra+labels+'</svg>';
+}
+document.getElementById('questions2').innerHTML=items2.map(([k,p],i)=>'<article class="question"><h3>'+(i+1)+'. '+k+'</h3>'+rotatedFigure(k,p,angles[i])+'<div class="formula">式：</div><div class="result">答え：________ cm²</div></article>').join('');
+document.getElementById('answers2').innerHTML=items2.map(([k,p,a],i)=>'<div class="answer"><strong>'+(i+1)+'. '+a+' cm²</strong><br>'+formula(k,p)+'</div>').join('');
+function printSet(n){document.body.classList.add('print-set-'+n);window.print();}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2')});
 </script></body></html>
