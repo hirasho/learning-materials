@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小5 面積の練習プリント</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#253431;background:#f4f6f2}
+*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:0 auto;padding:34px 18px 64px}
+a{color:#244c3b}h1{margin:12px 0;font-size:clamp(25px,5vw,36px)}p{line-height:1.7}.muted{color:#62736a}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 26px}.btn{border:0;border-radius:9px;background:#244c3b;color:white;text-decoration:none;padding:12px 18px;font:inherit;cursor:pointer}
+.sheet{background:white;box-shadow:0 4px 28px #1835231a;width:210mm;min-height:297mm;margin:20px auto;padding:14mm 9mm 10mm}
+.sheet-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.sheet-heading h2{font-size:19px;margin:0}.sheet-heading span{font-size:12px}
+.instructions{font-size:11px;margin:8px 0 11px}
+.questions{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);height:249mm;border-top:1px solid #d6dce0;border-left:1px solid #d6dce0}
+.question{position:relative;border-right:1px solid #d6dce0;border-bottom:1px solid #d6dce0;padding:9px 7px 7px;min-width:0}
+.question h3{font-size:12px;font-weight:600;margin:0}
+.diagram{display:block;width:100%;height:112px;margin:13px auto 0}
+.formula{position:absolute;left:8px;bottom:13px;font-size:11px;color:#5b6570}
+.result{position:absolute;right:8px;bottom:13px;font-size:10px;color:#5b6570}
+svg text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#242a31;font-size:11px}
+.answer-section{background:#fff;border-radius:14px;padding:20px 24px;margin-top:25px}
+.answer-section summary{cursor:pointer;font-weight:650}
+.answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.answer{border-bottom:1px solid #ddd;padding:10px 2px;font-size:14px}
+@media(max-width:850px){.sheet{transform-origin:top left;width:210mm;max-width:none;zoom:.75}.answer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{background:white}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+</style></head><body><main>
+<div class="screen-only"><a href="../">← 教材置き場</a><h1>小5 面積の練習プリント</h1>
+<p class="muted">正方形・長方形・平行四辺形・三角形・台形・ひし形。1回12問、A4縦1ページ（3列×4行）。</p>
+<h2>第1回：基本の面積</h2><p>必要な長さだけが書かれた、公式をそのまま使う問題です。</p>
+<div class="actions"><button class="btn" onclick="window.print()">第1回を印刷／PDF保存</button></div></div>
+<section class="sheet" aria-label="第1回の問題プリント"><div class="sheet-heading"><h2>小5　面積の練習 ①</h2><span>名前：____________________</span></div>
+<p class="instructions">図の長さを使って、面積を求めましょう。答えには単位も書きましょう。</p>
+<div class="questions" id="questions"></div></section>
+<section class="answer-section screen-only"><details><summary>第1回の答えを開く</summary><div class="answer-grid" id="answers"></div></details></section>
+</main>
+<script>
+const items=[
+['正方形',{s:5},25],['平行四辺形',{b:7,h:4},28],['三角形',{b:10,h:6},30],
+['台形',{top:4,bottom:10,h:5},35],['長方形',{w:8,h:4},32],['ひし形',{d1:8,d2:6},24],
+['三角形',{b:8,h:5},20],['正方形',{s:9},81],['台形',{top:6,bottom:12,h:4},36],
+['ひし形',{d1:10,d2:12},60],['平行四辺形',{b:9,h:6},54],['長方形',{w:11,h:3},33]];
+const path=(d)=>'<path d="'+d+'" stroke="#242a31" stroke-width="1.7" fill="none"/>';
+const dotted=(d)=>'<path d="'+d+'" stroke="#242a31" stroke-width="1" stroke-dasharray="3 3" fill="none"/>';
+const label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+const rightAngle=(x,y)=>'<path d="M'+x+' '+(y-8)+'h8v8" stroke="#697681" stroke-width="1" fill="none"/>';
+function figure(kind,p){
+let v='';
+if(kind==='正方形'){v=path('M62 16h76v76H62z')+label(100,108,p.s+'cm')+label(56,58,p.s+'cm','end');}
+if(kind==='長方形'){v=path('M37 30h126v62H37z')+label(100,108,p.w+'cm')+label(31,64,p.h+'cm','end');}
+if(kind==='平行四辺形'){v=path('M35 92h114l30 -68H65z')+dotted('M65 24V92')+rightAngle(65,92)+label(92,108,p.b+'cm')+label(73,58,p.h+'cm','start');}
+if(kind==='三角形'){v=path('M30 92h140L86 19z')+dotted('M86 19V92')+rightAngle(86,92)+label(100,108,p.b+'cm')+label(93,56,p.h+'cm','start');}
+if(kind==='台形'){v=path('M27 92h146l-40 -70H67z')+dotted('M67 22V92')+rightAngle(67,92)+label(100,108,p.bottom+'cm')+label(100,15,p.top+'cm')+label(75,59,p.h+'cm','start');}
+if(kind==='ひし形'){v=path('M100 10L164 59 100 108 36 59z')+dotted('M36 59H164')+dotted('M100 10V108')+label(100,122,'横'+p.d1+'cm・縦'+p.d2+'cm');}
+return '<svg class="diagram" viewBox="0 0 200 130" role="img" aria-label="'+kind+'の図">'+v+'</svg>';
+}
+const formula=(k,p)=>k==='正方形'?p.s+' × '+p.s:k==='長方形'?p.w+' × '+p.h:k==='平行四辺形'?p.b+' × '+p.h:k==='三角形'?p.b+' × '+p.h+' ÷ 2':k==='台形'?'('+p.top+' ＋ '+p.bottom+') × '+p.h+' ÷ 2':p.d1+' × '+p.d2+' ÷ 2';
+document.getElementById('questions').innerHTML=items.map(([k,p],i)=>'<article class="question"><h3>'+(i+1)+'. '+k+'</h3>'+figure(k,p)+'<div class="formula">式：</div><div class="result">答え：________ cm²</div></article>').join('');
+document.getElementById('answers').innerHTML=items.map(([k,p,a],i)=>'<div class="answer"><strong>'+(i+1)+'. '+a+' cm²</strong><br>'+formula(k,p)+'</div>').join('');
+</script></body></html>
