@@ -18,16 +18,19 @@ a{color:#244c3b}h1{margin:12px 0;font-size:clamp(25px,5vw,36px)}p{line-height:1.
 svg text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#242a31;font-size:11px}
 .answer-section{background:#fff;border-radius:14px;padding:20px 24px;margin-top:25px}
 .answer-section summary{cursor:pointer;font-weight:650}
-#second-sheet,#third-sheet{margin-top:36px}
-body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet){display:none}
+#second-sheet,#third-sheet,#fourth-sheet{margin-top:36px}
+body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet){display:none}
 .answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.answer{border-bottom:1px solid #ddd;padding:10px 2px;font-size:14px}
 @media(max-width:850px){.sheet{transform-origin:top left;width:210mm;max-width:none;zoom:.75}.answer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
 @page{size:A4 portrait;margin:0}
-@media print{html,body{background:white}#second-sheet,#third-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
 </style></head><body><main>
 <div class="screen-only"><a href="../">← 教材置き場</a><h1>小5 面積の練習プリント</h1>
 <p class="muted">正方形・長方形・平行四辺形・三角形・台形・ひし形。1回12問、A4縦1ページ（3列×4行）。</p>
+<h2>第4回：鈍角三角形・対角線だけの正方形</h2>
+<p>高さが外側に出る鈍角三角形と、対角線から求める正方形を混ぜた12問です。</p>
+<div class="actions"><button class="btn" onclick="printSet(4)">第4回を印刷／PDF保存</button></div>
 <h2>第3回：回転＋余計な長さ</h2>
 <p>大きく回転した図形に、計算に使わない辺の長さを3問だけ混ぜました。</p>
 <div class="actions"><button class="btn" onclick="printSet(3)">第3回を印刷／PDF保存</button></div>
@@ -49,6 +52,11 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 <p class="instructions">面積を求めましょう。計算に使わない長さが書いてある問題もあります。</p>
 <div class="questions" id="questions3"></div></section>
 <section class="answer-section screen-only"><details><summary>第3回の答えを開く</summary><div class="answer-grid" id="answers3"></div></details></section>
+<section class="sheet" id="fourth-sheet" aria-label="第4回の問題プリント">
+<div class="sheet-heading"><h2>小5　面積の練習 ④</h2><span>名前：____________________</span></div>
+<p class="instructions">図の長さを使って、面積を求めましょう。点線の意味も考えましょう。</p>
+<div class="questions" id="questions4"></div></section>
+<section class="answer-section screen-only"><details><summary>第4回の答えを開く</summary><div class="answer-grid" id="answers4"></div></details></section>
 </main>
 <script>
 const items=[
@@ -144,6 +152,41 @@ const items3=[
 const angles3=[179,-54,42,73,118,-62,-168,42,-112,67,27,-35];
 document.getElementById('questions3').innerHTML=items3.map(([k,p],i)=>'<article class="question"><h3>'+(i+1)+'. '+k+'</h3>'+rotatedFigure(k,p,angles3[i])+'<div class="formula">式：</div><div class="result">答え：________ cm²</div></article>').join('');
 document.getElementById('answers3').innerHTML=items3.map(([k,p,a],i)=>'<div class="answer"><strong>'+(i+1)+'. '+a+' cm²</strong><br>'+formula(k,p)+(p.extra?'（'+p.extra+'cmは使わない）':'')+'</div>').join('');
+
+const items4=[
+['三角形（鈍角）',{b:12,h:5},30],['長方形',{w:8,h:6},48],['正方形（対角線）',{d:10},50],
+['台形',{top:7,bottom:11,h:6},54],['平行四辺形',{b:9,h:7},63],['ひし形',{d1:10,d2:8},40],
+['三角形',{b:14,h:6},42],['正方形',{s:9},81],['三角形（鈍角）',{b:10,h:8},40],
+['正方形（対角線）',{d:12},72],['台形',{top:4,bottom:14,h:5},45],['平行四辺形',{b:8,h:6},48]];
+const angles4=[-18,55,34,-59,104,-32,174,48,157,-41,72,-112];
+function specialFigure(kind,p,angle){
+ const rad=angle*Math.PI/180,cx=100,cy=65;
+ const rot=([x,y])=>[(x-cx)*Math.cos(rad)-(y-cy)*Math.sin(rad),(x-cx)*Math.sin(rad)+(y-cy)*Math.cos(rad)];
+ let vertices, lines=[],labels=[];
+ if(kind==='三角形（鈍角）'){
+  // C の垂線の足は辺 AB の延長上にあり、角 A は鈍角。
+  vertices=[[43,39],[165,39],[20,101]];
+  lines=[[[20,39],[43,39],true],[[20,39],[20,101],true],[[20,39],[28,39],false],[[28,39],[28,47],false]];
+  labels=[[[104,26],p.b+'cm'],[[9,70],p.h+'cm']];
+ }else{
+  vertices=[[60,25],[140,25],[140,105],[60,105]];
+  lines=[[[60,25],[140,105],true]];
+  labels=[[[116,56],p.d+'cm']];
+ }
+ const coords=vertices.concat(lines.flatMap(v=>[v[0],v[1]])).concat(labels.map(v=>v[0])).map(rot);
+ const minX=Math.min(...coords.map(v=>v[0])),maxX=Math.max(...coords.map(v=>v[0])),
+ minY=Math.min(...coords.map(v=>v[1])),maxY=Math.max(...coords.map(v=>v[1]));
+ const s=Math.min(1.12,170/(maxX-minX+12),106/(maxY-minY+15));
+ const tr=(pt)=>{let q=rot(pt);return [100+(q[0]-(minX+maxX)/2)*s,65+(q[1]-(minY+maxY)/2)*s];};
+ const coordsText=(p)=>tr(p).map(x=>x.toFixed(2)).join(',');
+ const polygon='<polygon points="'+vertices.map(coordsText).join(' ')+'" stroke="#242a31" stroke-width="1.7" fill="none"/>';
+ const strokes=lines.map(([a,b,dash])=>{const x=tr(a),y=tr(b);return '<line x1="'+x[0]+'" y1="'+x[1]+'" x2="'+y[0]+'" y2="'+y[1]+'" stroke="#242a31" stroke-width="'+(dash?'1':'1.3')+'"'+(dash?' stroke-dasharray="3 3"':'')+'/>';}).join('');
+ const texts=labels.map(([pos,t])=>{const q=tr(pos);return '<text x="'+q[0]+'" y="'+q[1]+'" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round">'+t+'</text>';}).join('');
+ return '<svg class="diagram" viewBox="0 0 200 130" role="img" aria-label="'+kind+'">'+polygon+strokes+texts+'</svg>';
+}
+const specialFormula=(k,p)=>k==='三角形（鈍角）'?p.b+' × '+p.h+' ÷ 2':k==='正方形（対角線）'?p.d+' × '+p.d+' ÷ 2':formula(k,p);
+document.getElementById('questions4').innerHTML=items4.map(([k,p],i)=>'<article class="question"><h3>'+(i+1)+'. '+k+'</h3>'+(k.includes('（')?specialFigure(k,p,angles4[i]):rotatedFigure(k,p,angles4[i]))+'<div class="formula">式：</div><div class="result">答え：________ cm²</div></article>').join('');
+document.getElementById('answers4').innerHTML=items4.map(([k,p,a],i)=>'<div class="answer"><strong>'+(i+1)+'. '+a+' cm²</strong><br>'+specialFormula(k,p)+'</div>').join('');
 function printSet(n){document.body.classList.add('print-set-'+n);window.print();}
-window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3')});
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4')});
 </script></body></html>
