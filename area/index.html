@@ -18,16 +18,19 @@ a{color:#244c3b}h1{margin:12px 0;font-size:clamp(25px,5vw,36px)}p{line-height:1.
 svg text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#242a31;font-size:11px}
 .answer-section{background:#fff;border-radius:14px;padding:20px 24px;margin-top:25px}
 .answer-section summary{cursor:pointer;font-weight:650}
-#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet{margin-top:36px}
-body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet),body.print-set-5 .sheet:not(#fifth-sheet){display:none}
+#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet{margin-top:36px}
+body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet),body.print-set-5 .sheet:not(#fifth-sheet),body.print-set-6 .sheet:not(#sixth-sheet){display:none}
 .answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.answer{border-bottom:1px solid #ddd;padding:10px 2px;font-size:14px}
 @media(max-width:850px){.sheet{transform-origin:top left;width:210mm;max-width:none;zoom:.75}.answer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
 @page{size:A4 portrait;margin:0}
-@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
 </style></head><body><main>
 <div class="screen-only"><a href="../">← 教材置き場</a><h1>小5 面積の練習プリント</h1>
 <p class="muted">正方形・長方形・平行四辺形・三角形・台形・ひし形。1回12問、A4縦1ページ（3列×4行）。</p>
+<h2>第6回：面積の逆算と単位</h2>
+<p>12問中2問は、面積から底辺や高さを逆算します。cm・mを混ぜ、答えの単位も自分で書きます。</p>
+<div class="actions"><button class="btn" onclick="printSet(6)">第6回を印刷／PDF保存</button></div>
 <h2>第5回：余計な長さ・複合図形</h2>
 <p>面積に不要な寸法を見分け、直交する対角線や、辺を共有する2つの三角形も考えます。</p>
 <div class="actions"><button class="btn" onclick="printSet(5)">第5回を印刷／PDF保存</button></div>
@@ -65,6 +68,11 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 <p class="instructions">色のついた図形の面積を求めましょう。不要な長さもあります。点線は補助線です。</p>
 <div class="questions" id="questions5"></div></section>
 <section class="answer-section screen-only"><details><summary>第5回の答えを開く</summary><div class="answer-grid" id="answers5"></div></details></section>
+<section class="sheet" id="sixth-sheet" aria-label="第6回の問題プリント">
+<div class="sheet-heading"><h2>小5　面積の練習 ⑥</h2><span>名前：____________________</span></div>
+<p class="instructions">図の長さから面積を求めましょう。★は面積から長さを求めます。答えには必ず単位を書きましょう。</p>
+<div class="questions" id="questions6"></div></section>
+<section class="answer-section screen-only"><details><summary>第6回の答えを開く</summary><div class="answer-grid" id="answers6"></div></details></section>
 </main>
 <script>
 const items=[
@@ -306,6 +314,74 @@ function complexFigure5(kind,p,index){
 document.getElementById('questions5').innerHTML=items5.map(([k,p],i)=>'<article class="question"><h3>'+(i+1)+'. '+k+'</h3>'+complexFigure5(k,p,i)+'<div class="formula">式：</div><div class="result">答え：________ cm²</div></article>').join('');
 document.getElementById('answers5').innerHTML=items5.map(([k,p,a,f],i)=>'<div class="answer"><strong>'+(i+1)+'. '+a+' cm²</strong><br>'+f+(p.extra?'（'+p.extra+'cmは使わない）':'')+'</div>').join('');
 
+
+// 第6回：1問内の単位は統一。線分・高さ・対角線を直接指し示す。
+// 面積逆算は第4・第10問の2問。答えの単位を空欄にして自分で書かせる。
+const items6=[
+ {kind:'長方形',unit:'m',w:8,h:5,answer:40,expression:'8 × 5'},
+ {kind:'平行四辺形',unit:'cm',b:12,h:7,answer:84,expression:'12 × 7'},
+ {kind:'三角形',unit:'m',b:10,h:6,answer:30,expression:'10 × 6 ÷ 2'},
+ {kind:'三角形',unit:'cm',b:12,h:5,area:30,inverse:'高さ',answer:5,expression:'30 × 2 ÷ 12'},
+ {kind:'台形',unit:'cm',top:6,bottom:14,h:5,answer:50,expression:'(6 ＋ 14) × 5 ÷ 2'},
+ {kind:'ひし形',unit:'m',d1:12,d2:8,answer:48,expression:'12 × 8 ÷ 2'},
+ {kind:'正方形',unit:'cm',s:9,answer:81,expression:'9 × 9'},
+ {kind:'平行四辺形',unit:'m',b:11,h:4,answer:44,expression:'11 × 4'},
+ {kind:'2つの三角形',unit:'cm',b:8,h1:3,h2:5,answer:32,expression:'8 × 3 ÷ 2 ＋ 8 × 5 ÷ 2'},
+ {kind:'台形',unit:'m',top:6,bottom:12,h:6,area:54,inverse:'高さ',answer:6,expression:'54 × 2 ÷ (6 ＋ 12)'},
+ {kind:'長方形',unit:'cm',w:13,h:4,answer:52,expression:'13 × 4'},
+ {kind:'対角線が直角の四角形',unit:'cm',d1:14,d2:10,answer:70,expression:'14 × 10 ÷ 2'}
+];
+function sixthFigure(p){
+const sh=[];
+const poly=(pts)=>sh.push('<polygon points="'+pts.map(z=>z.join(',')).join(' ')+'" fill="#eaf1ea" stroke="#25362c" stroke-width="1.6"/>');
+const line=(x1,y1,x2,y2,dash=false)=>sh.push('<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" fill="none" stroke="#43564a" stroke-width="1.1"'+(dash?' stroke-dasharray="3 3"':'')+'/>');
+const words=(x,y,v)=>sh.push('<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">'+v+'</text>');
+const ra=(x,y,dx,dy)=>sh.push('<path d="M'+(x+dx*8)+' '+y+' L'+(x+dx*8)+' '+(y+dy*8)+' L'+x+' '+(y+dy*8)+'" fill="none" stroke="#627368" stroke-width="1.1"/>');
+const unit=p.unit, unknown=(type)=>p.inverse===type?'？':null,dim=(val)=>val+unit;
+if(p.kind==='長方形'){
+ poly([[39,30],[158,30],[158,100],[39,100]]);
+ words(99,113,dim(p.w));words(175,65,dim(p.h));
+}else if(p.kind==='正方形'){
+ poly([[61,25],[139,25],[139,103],[61,103]]);
+ words(100,115,dim(p.s));
+}else if(p.kind==='平行四辺形'){
+ poly([[34,103],[151,103],[172,29],[55,29]]);
+ line(55,29,55,103,true);ra(55,103,1,-1);
+ words(91,116,dim(p.b));words(71,66,dim(p.h));
+}else if(p.kind==='三角形'){
+ poly([[31,104],[166,104],[86,25]]);
+ line(86,25,86,104,true);ra(86,104,1,-1);
+ words(101,117,dim(p.b));
+ words(103,63,p.inverse==='高さ'?'？':dim(p.h));
+ if(p.area)words(111,16,'面積 '+p.area+unit+'²');
+}else if(p.kind==='台形'){
+ poly([[32,103],[171,103],[136,30],[74,30]]);
+ line(74,30,74,103,true);ra(74,103,1,-1);
+ words(104,17,dim(p.top));words(103,116,dim(p.bottom));
+ words(90,67,p.inverse==='高さ'?'？':dim(p.h));
+ if(p.area)words(169,19,'面積 '+p.area+unit+'²');
+}else if(p.kind==='ひし形'){
+ poly([[100,16],[170,66],[100,116],[30,66]]);
+ line(30,66,170,66,true);line(100,16,100,116,true);ra(100,66,1,-1);
+ words(136,57,dim(p.d1));words(85,91,dim(p.d2));
+}else if(p.kind==='2つの三角形'){
+ // 同じ底辺を共有する上・下の三角形。両側の垂線の足は共有辺上。
+ poly([[87,20],[164,71],[116,119],[34,71]]);
+ line(34,71,164,71,true);
+ line(87,20,87,71,true);ra(87,71,1,-1);
+ line(116,119,116,71,true);ra(116,71,-1,1);
+ words(69,43,dim(p.h1));words(132,97,dim(p.h2));words(99,77,dim(p.b));
+}else if(p.kind==='対角線が直角の四角形'){
+ // 対角線の交点を両対角線の中点から外して、ひし形ではない形にする。
+ poly([[88,17],[170,70],[88,116],[29,70]]);
+ line(29,70,170,70,true);line(88,17,88,116,true);ra(88,70,1,-1);
+ words(125,81,dim(p.d1));words(73,42,dim(p.d2));
+}
+return '<svg class="diagram" viewBox="0 0 200 132" role="img" aria-label="'+p.kind+'。'+(p.inverse?'面積から'+p.inverse+'を求める問題':'寸法を図中に表示')+'">'+sh.join('')+'</svg>';
+}
+document.getElementById('questions6').innerHTML=items6.map((p,i)=>'<article class="question"><h3>'+(i+1)+'. '+p.kind+(p.inverse?' ★ '+p.inverse+'を求める':'')+'</h3>'+sixthFigure(p)+'<div class="formula">式：</div><div class="result">答え：________</div></article>').join('');
+document.getElementById('answers6').innerHTML=items6.map((p,i)=>'<div class="answer"><strong>'+(i+1)+'. '+p.answer+p.unit+(p.inverse?'':'²')+'</strong><br>'+p.expression+'</div>').join('');
+
 function printSet(n){document.body.classList.add('print-set-'+n);window.print();}
-window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4','print-set-5')});
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4','print-set-5','print-set-6')});
 </script></body></html>
