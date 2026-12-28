@@ -18,16 +18,19 @@ a{color:#244c3b}h1{margin:12px 0;font-size:clamp(25px,5vw,36px)}p{line-height:1.
 svg text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#242a31;font-size:11px}
 .answer-section{background:#fff;border-radius:14px;padding:20px 24px;margin-top:25px}
 .answer-section summary{cursor:pointer;font-weight:650}
-#second-sheet,#third-sheet,#fourth-sheet{margin-top:36px}
-body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet){display:none}
+#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet{margin-top:36px}
+body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet),body.print-set-5 .sheet:not(#fifth-sheet){display:none}
 .answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.answer{border-bottom:1px solid #ddd;padding:10px 2px;font-size:14px}
 @media(max-width:850px){.sheet{transform-origin:top left;width:210mm;max-width:none;zoom:.75}.answer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
 @page{size:A4 portrait;margin:0}
-@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
 </style></head><body><main>
 <div class="screen-only"><a href="../">← 教材置き場</a><h1>小5 面積の練習プリント</h1>
 <p class="muted">正方形・長方形・平行四辺形・三角形・台形・ひし形。1回12問、A4縦1ページ（3列×4行）。</p>
+<h2>第5回：余計な長さ・複合図形</h2>
+<p>面積に不要な寸法を見分け、直交する対角線や、辺を共有する2つの三角形も考えます。</p>
+<div class="actions"><button class="btn" onclick="printSet(5)">第5回を印刷／PDF保存</button></div>
 <h2>第4回：鈍角三角形・対角線だけの正方形</h2>
 <p>高さが外側に出る鈍角三角形と、対角線から求める正方形を混ぜた12問です。</p>
 <div class="actions"><button class="btn" onclick="printSet(4)">第4回を印刷／PDF保存</button></div>
@@ -57,6 +60,11 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 <p class="instructions">図の長さを使って、面積を求めましょう。点線の意味も考えましょう。</p>
 <div class="questions" id="questions4"></div></section>
 <section class="answer-section screen-only"><details><summary>第4回の答えを開く</summary><div class="answer-grid" id="answers4"></div></details></section>
+<section class="sheet" id="fifth-sheet" aria-label="第5回の問題プリント">
+<div class="sheet-heading"><h2>小5　面積の練習 ⑤</h2><span>名前：____________________</span></div>
+<p class="instructions">色のついた図形の面積を求めましょう。不要な長さもあります。点線は補助線です。</p>
+<div class="questions" id="questions5"></div></section>
+<section class="answer-section screen-only"><details><summary>第5回の答えを開く</summary><div class="answer-grid" id="answers5"></div></details></section>
 </main>
 <script>
 const items=[
@@ -187,6 +195,117 @@ function specialFigure(kind,p,angle){
 const specialFormula=(k,p)=>k==='三角形（鈍角）'?p.b+' × '+p.h+' ÷ 2':k==='正方形（対角線）'?p.d+' × '+p.d+' ÷ 2':formula(k,p);
 document.getElementById('questions4').innerHTML=items4.map(([k,p],i)=>'<article class="question"><h3>'+(i+1)+'. '+k+'</h3>'+(k.includes('（')?specialFigure(k,p,angles4[i]):rotatedFigure(k,p,angles4[i]))+'<div class="formula">式：</div><div class="result">答え：________ cm²</div></article>').join('');
 document.getElementById('answers4').innerHTML=items4.map(([k,p,a],i)=>'<div class="answer"><strong>'+(i+1)+'. '+a+' cm²</strong><br>'+specialFormula(k,p)+'</div>').join('');
+
+// 第5回：寸法を曲がった点線で図の辺や対角線と対応づける。
+// 単位はすべて cm。図の見た目は寸法比を厳密に示すものではない。
+const items5=[
+ ['台形（回転）',{top:6,bottom:12,h:5,extra:7},45,'(6 ＋ 12) × 5 ÷ 2'],
+ ['対角線が直角の四角形',{d1:12,d2:8,extra:5},48,'12 × 8 ÷ 2'],
+ ['2つの三角形',{b:10,h1:4,h2:6,extra:7},50,'10 × (4 ＋ 6) ÷ 2'],
+ ['鈍角三角形',{b:12,h:5,extra:9},30,'12 × 5 ÷ 2'],
+ ['正方形（対角線）',{d:10},50,'10 × 10 ÷ 2'],
+ ['平行四辺形',{b:11,h:6,extra:8},66,'11 × 6'],
+ ['2つの三角形',{b:12,h1:3,h2:5,extra:9},48,'12 × (3 ＋ 5) ÷ 2'],
+ ['台形',{top:5,bottom:13,h:6,extra:8},54,'(5 ＋ 13) × 6 ÷ 2'],
+ ['対角線が直角の四角形',{d1:10,d2:14,extra:6},70,'10 × 14 ÷ 2'],
+ ['三角形（回転）',{b:14,h:7,extra:10},49,'14 × 7 ÷ 2'],
+ ['ひし形',{d1:12,d2:8,extra:7},48,'12 × 8 ÷ 2'],
+ ['長方形',{w:9,h:7,extra:3},63,'9 × 7']
+];
+function complexFigure5(kind,p,index){
+  const parts=[];
+  // 全寸法値の文字を水平に保つため、線とラベルは独立に回転計算する。
+  const a=[-24,0,0,16,-20,25,0,-14,0,34,18,-24][index]*Math.PI/180;
+  const c=Math.cos(a),s=Math.sin(a);
+  const t=([x,y])=>[100+(x-100)*c-(y-65)*s,65+(x-100)*s+(y-65)*c];
+  const pt=q=>t(q).map(z=>z.toFixed(1));
+  const coord=q=>pt(q).join(' ');
+  const polygon=(points)=>parts.push('<polygon points="'+points.map(p=>pt(p).join(',')).join(' ')+'" fill="#e7f0e8" stroke="#27382f" stroke-width="1.65"/>');
+  const ln=(p1,p2,dashed=false)=>{
+    let x=pt(p1),y=pt(p2);
+    parts.push('<path d="M'+x.join(' ')+' L'+y.join(' ')+'" fill="none" stroke="#34483a" stroke-width="'+(dashed?1:1.15)+'"'+(dashed?' stroke-dasharray="3 3"':'')+'/>');
+  };
+  const curve=(p1,p2,control,textPos,text)=>{
+    let u=pt(p1),v=pt(p2),q=pt(control),r=pt(textPos);
+    parts.push('<path d="M'+u.join(' ')+' Q'+q.join(' ')+' '+v.join(' ')+'" fill="none" stroke="#53675a" stroke-width="1.05" stroke-dasharray="1.6 3.1"/>');
+    parts.push('<text x="'+r[0]+'" y="'+r[1]+'" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round">'+text+'</text>');
+  };
+  const txt=(q,value)=>{let v=pt(q);parts.push('<text x="'+v[0]+'" y="'+v[1]+'" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round">'+value+'</text>');};
+  const right=(corner,along1,along2)=>{
+    const x=pt(corner),u=pt(along1),v=pt(along2);
+    parts.push('<polyline points="'+u.join(',')+' '+x.join(',')+' '+v.join(',')+'" fill="none" stroke="#52675a" stroke-width="1"/>');
+  };
+  if(kind.includes('台形')){
+    polygon([[38,92],[158,92],[130,36],[74,36]]);
+    ln([74,36],[74,92],true);right([74,92],[74,84],[82,92]);
+    curve([74,36],[130,36],[102,26],[102,19],p.top+'cm');
+    curve([38,92],[158,92],[98,110],[98,119],p.bottom+'cm');
+    txt([87,65],p.h+'cm');
+    if(p.extra)curve([130,36],[158,92],[157,58],[176,61],p.extra+'cm');
+  }else if(kind==='対角線が直角の四角形'){
+    // 対角線の交点は中点ではない。ひし形とは異なる一般の四角形。
+    polygon([[100,20],[163,65],[100,109],[43,65]]);
+    // 交点 (100,65) を、左右対角線の中点からずらすため、頂点も片寄らせる
+    parts.length=0;
+    polygon([[91,14],[167,65],[91,113],[49,65]]);
+    ln([49,65],[167,65],true);ln([91,14],[91,113],true);
+    right([91,65],[99,65],[91,57]);
+    curve([49,65],[167,65],[108,80],[108,91],p.d1+'cm');
+    curve([91,14],[91,113],[77,64],[69,64],p.d2+'cm');
+    if(p.extra)curve([91,14],[167,65],[134,24],[145,18],p.extra+'cm');
+  }else if(kind==='2つの三角形'){
+    // 中央の辺が両三角形で共有される。左右の高さはそれぞれ垂直距離。
+    polygon([[32,65],[155,65],[94,17],[175,108]]);
+    // 上の四角形は交差しないように、外周を上→右→下→左の順にする。
+    parts.length=0;
+    polygon([[94,17],[155,65],[175,108],[32,65]]);
+    ln([32,65],[155,65],true);ln([94,17],[94,65],true);
+    ln([175,108],[175,65],true);
+    right([94,65],[94,57],[102,65]);
+    right([175,65],[167,65],[175,73]);
+    curve([32,65],[155,65],[91,80],[93,87],p.b+'cm');
+    txt([84,42],p.h1+'cm');txt([185,88],p.h2+'cm');
+    if(p.extra)curve([94,17],[155,65],[140,20],[156,15],p.extra+'cm');
+  }else if(kind==='鈍角三角形'){
+    polygon([[60,33],[167,33],[34,102]]);
+    ln([34,33],[60,33],true);ln([34,33],[34,102],true);
+    right([34,33],[42,33],[34,41]);
+    curve([60,33],[167,33],[111,19],[113,10],p.b+'cm');
+    txt([20,67],p.h+'cm');
+    if(p.extra)curve([60,33],[34,102],[41,62],[19,83],p.extra+'cm');
+  }else if(kind==='正方形（対角線）'){
+    polygon([[61,29],[139,29],[139,107],[61,107]]);
+    ln([61,29],[139,107],true);
+    txt([113,60],p.d+'cm');
+  }else if(kind==='平行四辺形'){
+    polygon([[35,100],[148,100],[166,33],[53,33]]);
+    ln([53,33],[53,100],true);right([53,100],[53,92],[61,100]);
+    curve([35,100],[148,100],[91,113],[92,122],p.b+'cm');
+    txt([67,66],p.h+'cm');
+    if(p.extra)curve([53,33],[166,33],[110,20],[110,13],p.extra+'cm');
+  }else if(kind==='三角形（回転）'){
+    polygon([[42,99],[166,99],[92,24]]);
+    ln([92,24],[92,99],true);right([92,99],[92,91],[100,99]);
+    curve([42,99],[166,99],[104,113],[106,122],p.b+'cm');
+    txt([105,67],p.h+'cm');
+    if(p.extra)curve([92,24],[166,99],[149,46],[159,34],p.extra+'cm');
+  }else if(kind==='ひし形'){
+    polygon([[100,18],[158,66],[100,114],[42,66]]);
+    ln([100,18],[100,114],true);ln([42,66],[158,66],true);right([100,66],[108,66],[100,58]);
+    txt([124,58],p.d1+'cm');txt([87,103],p.d2+'cm');
+    if(p.extra)curve([100,18],[158,66],[143,22],[153,16],p.extra+'cm');
+  }else if(kind==='長方形'){
+    polygon([[44,31],[158,31],[158,100],[44,100]]);
+    curve([44,100],[158,100],[101,115],[102,123],p.w+'cm');
+    curve([158,31],[158,100],[176,65],[189,65],p.h+'cm');
+    // 上辺の一部は3cmだが、全体の幅9cmを求めるには必要ない。
+    ln([44,31],[82,31],true);txt([66,20],p.extra+'cm');
+  }
+  return '<svg class="diagram" viewBox="0 0 200 135" role="img" aria-label="'+kind+'。寸法は曲線で対応づけて表示">'+parts.join('')+'</svg>';
+}
+document.getElementById('questions5').innerHTML=items5.map(([k,p],i)=>'<article class="question"><h3>'+(i+1)+'. '+k+'</h3>'+complexFigure5(k,p,i)+'<div class="formula">式：</div><div class="result">答え：________ cm²</div></article>').join('');
+document.getElementById('answers5').innerHTML=items5.map(([k,p,a,f],i)=>'<div class="answer"><strong>'+(i+1)+'. '+a+' cm²</strong><br>'+f+(p.extra?'（'+p.extra+'cmは使わない）':'')+'</div>').join('');
+
 function printSet(n){document.body.classList.add('print-set-'+n);window.print();}
-window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4')});
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4','print-set-5')});
 </script></body></html>
