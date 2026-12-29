@@ -18,16 +18,19 @@ a{color:#244c3b}h1{margin:12px 0;font-size:clamp(25px,5vw,36px)}p{line-height:1.
 svg text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#242a31;font-size:11px}
 .answer-section{background:#fff;border-radius:14px;padding:20px 24px;margin-top:25px}
 .answer-section summary{cursor:pointer;font-weight:650}
-#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet{margin-top:36px}
-body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet),body.print-set-5 .sheet:not(#fifth-sheet),body.print-set-6 .sheet:not(#sixth-sheet){display:none}
+#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet{margin-top:36px}
+body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet),body.print-set-5 .sheet:not(#fifth-sheet),body.print-set-6 .sheet:not(#sixth-sheet),body.print-set-7 .sheet:not(#seventh-sheet){display:none}
 .answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.answer{border-bottom:1px solid #ddd;padding:10px 2px;font-size:14px}
 @media(max-width:850px){.sheet{transform-origin:top left;width:210mm;max-width:none;zoom:.75}.answer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
 @page{size:A4 portrait;margin:0}
-@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
 </style></head><body><main>
 <div class="screen-only"><a href="../">← 教材置き場</a><h1>小5 面積の練習プリント</h1>
 <p class="muted">正方形・長方形・平行四辺形・三角形・台形・ひし形。1回12問、A4縦1ページ（3列×4行）。</p>
+<h2>第7回：面積・逆算の復習</h2>
+<p>面積10問と逆算2問。m・cmの単位を答えまで書く練習です。逆算は平行四辺形の底辺と台形の高さです。</p>
+<div class="actions"><button class="btn" onclick="printSet(7)">第7回を印刷／PDF保存</button></div>
 <h2>第6回：面積の逆算と単位</h2>
 <p>12問中2問は、面積から底辺や高さを逆算します。cm・mを混ぜ、答えの単位も自分で書きます。</p>
 <div class="actions"><button class="btn" onclick="printSet(6)">第6回を印刷／PDF保存</button></div>
@@ -73,6 +76,11 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 <p class="instructions">図の長さから面積を求めましょう。★は面積から長さを求めます。答えには必ず単位を書きましょう。</p>
 <div class="questions" id="questions6"></div></section>
 <section class="answer-section screen-only"><details><summary>第6回の答えを開く</summary><div class="answer-grid" id="answers6"></div></details></section>
+<section class="sheet" id="seventh-sheet" aria-label="第7回の問題プリント">
+<div class="sheet-heading"><h2>小5　面積の練習 ⑦</h2><span>名前：____________________</span></div>
+<p class="instructions">面積を求めましょう。★は面積から長さを求める問題です。答えには単位も書きましょう。</p>
+<div class="questions" id="questions7"></div></section>
+<section class="answer-section screen-only"><details><summary>第7回の答えを開く</summary><div class="answer-grid" id="answers7"></div></details></section>
 </main>
 <script>
 const items=[
@@ -347,7 +355,8 @@ if(p.kind==='長方形'){
 }else if(p.kind==='平行四辺形'){
  poly([[34,103],[151,103],[172,29],[55,29]]);
  line(55,29,55,103,true);ra(55,103,1,-1);
- words(91,116,dim(p.b));words(71,66,dim(p.h));
+ words(91,116,p.inverse==='底辺'?'？':dim(p.b));words(71,66,dim(p.h));
+ if(p.area)words(105,16,'面積 '+p.area+unit+'²');
 }else if(p.kind==='三角形'){
  poly([[31,104],[166,104],[86,25]]);
  line(86,25,86,104,true);ra(86,104,1,-1);
@@ -382,6 +391,24 @@ return '<svg class="diagram" viewBox="0 0 200 132" role="img" aria-label="'+p.ki
 document.getElementById('questions6').innerHTML=items6.map((p,i)=>'<article class="question"><h3>'+(i+1)+'. '+p.kind+(p.inverse?' ★ '+p.inverse+'を求める':'')+'</h3>'+sixthFigure(p)+'<div class="formula">式：</div><div class="result">答え：________</div></article>').join('');
 document.getElementById('answers6').innerHTML=items6.map((p,i)=>'<div class="answer"><strong>'+(i+1)+'. '+p.answer+p.unit+(p.inverse?'':'²')+'</strong><br>'+p.expression+'</div>').join('');
 
+
+const items7=[
+ {kind:'台形',unit:'m',top:8,bottom:14,h:5,answer:55,expression:'(8 ＋ 14) × 5 ÷ 2'},
+ {kind:'三角形',unit:'cm',b:16,h:7,answer:56,expression:'16 × 7 ÷ 2'},
+ {kind:'ひし形',unit:'cm',d1:14,d2:10,answer:70,expression:'14 × 10 ÷ 2'},
+ {kind:'平行四辺形',unit:'m',b:9,h:8,area:72,inverse:'底辺',answer:9,expression:'72 ÷ 8'},
+ {kind:'正方形',unit:'m',s:8,answer:64,expression:'8 × 8'},
+ {kind:'長方形',unit:'cm',w:12,h:7,answer:84,expression:'12 × 7'},
+ {kind:'2つの三角形',unit:'m',b:10,h1:3,h2:7,answer:50,expression:'10 × (3 ＋ 7) ÷ 2'},
+ {kind:'平行四辺形',unit:'cm',b:13,h:6,answer:78,expression:'13 × 6'},
+ {kind:'対角線が直角の四角形',unit:'m',d1:16,d2:9,answer:72,expression:'16 × 9 ÷ 2'},
+ {kind:'台形',unit:'cm',top:7,bottom:15,h:4,area:44,inverse:'高さ',answer:4,expression:'44 × 2 ÷ (7 ＋ 15)'},
+ {kind:'三角形',unit:'m',b:14,h:9,answer:63,expression:'14 × 9 ÷ 2'},
+ {kind:'長方形',unit:'cm',w:15,h:6,answer:90,expression:'15 × 6'}
+];
+document.getElementById('questions7').innerHTML=items7.map((p,i)=>'<article class="question"><h3>'+(i+1)+'. '+p.kind+(p.inverse?' ★ '+p.inverse+'を求める':'')+'</h3>'+sixthFigure(p)+'<div class="formula">式：</div><div class="result">答え：________</div></article>').join('');
+document.getElementById('answers7').innerHTML=items7.map((p,i)=>'<div class="answer"><strong>'+(i+1)+'. '+p.answer+p.unit+(p.inverse?'':'²')+'</strong><br>'+p.expression+'</div>').join('');
+
 function printSet(n){document.body.classList.add('print-set-'+n);window.print();}
-window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4','print-set-5','print-set-6')});
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4','print-set-5','print-set-6','print-set-7')});
 </script></body></html>
