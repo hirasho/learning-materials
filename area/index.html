@@ -25,31 +25,39 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 @media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
 @page{size:A4 portrait;margin:0}
 @media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet,#eighth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+
+/* 画面には選択中の1回だけ表示する */
+.sheet,.sheet + .answer-section{display:none}
+.sheet.active{display:block;margin-top:20px}
+.sheet.active + .answer-section{display:block}
+.set-list{margin:24px 0}.set-list h2{font-size:19px}
+.set-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.set-button{text-align:left;cursor:pointer;background:white;border:1px solid #dbe2d9;border-radius:10px;padding:12px 14px;color:#244c3b;font:600 15px system-ui,sans-serif}
+.set-button small{font-size:12px;display:block;font-weight:400;color:#617267;margin-top:3px}
+.set-button[aria-current="true"]{background:#244c3b;color:white;border-color:#244c3b}
+.set-button[aria-current="true"] small{color:#e5f0e8}
+.set-button:focus-visible{outline:3px solid #bd7a22;outline-offset:2px}
+.active-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:20px 0 8px;flex-wrap:wrap}
+.active-tools h2{font-size:18px;margin:0}
+@media(max-width:540px){.set-buttons{grid-template-columns:1fr}}
+@media print{.sheet{display:none!important}.sheet.active{display:block!important;margin:0!important}.sheet + .answer-section{display:none!important}}
 </style></head><body><main>
 <div class="screen-only"><a href="../">← 教材置き場</a><h1>小5 面積の練習プリント</h1>
-<p class="muted">正方形・長方形・平行四辺形・三角形・台形・ひし形。1回12問、A4縦1ページ（3列×4行）。</p>
-<h2>第8回：複合図形と逆算4問</h2>
-<p>三角形から三角形を引く問題を1問、面積から長さを求める問題を4問入れています。cm・m混在です。</p>
-<div class="actions"><button class="btn" onclick="printSet(8)">第8回を印刷／PDF保存</button></div>
-<h2>第7回：面積・逆算の復習</h2>
-<p>面積10問と逆算2問。m・cmの単位を答えまで書く練習です。逆算は平行四辺形の底辺と台形の高さです。</p>
-<div class="actions"><button class="btn" onclick="printSet(7)">第7回を印刷／PDF保存</button></div>
-<h2>第6回：面積の逆算と単位</h2>
-<p>12問中2問は、面積から底辺や高さを逆算します。cm・mを混ぜ、答えの単位も自分で書きます。</p>
-<div class="actions"><button class="btn" onclick="printSet(6)">第6回を印刷／PDF保存</button></div>
-<h2>第5回：余計な長さ・複合図形</h2>
-<p>面積に不要な寸法を見分け、直交する対角線や、辺を共有する2つの三角形も考えます。</p>
-<div class="actions"><button class="btn" onclick="printSet(5)">第5回を印刷／PDF保存</button></div>
-<h2>第4回：鈍角三角形・対角線だけの正方形</h2>
-<p>高さが外側に出る鈍角三角形と、対角線から求める正方形を混ぜた12問です。</p>
-<div class="actions"><button class="btn" onclick="printSet(4)">第4回を印刷／PDF保存</button></div>
-<h2>第3回：回転＋余計な長さ</h2>
-<p>大きく回転した図形に、計算に使わない辺の長さを3問だけ混ぜました。</p>
-<div class="actions"><button class="btn" onclick="printSet(3)">第3回を印刷／PDF保存</button></div>
-<h2>第2回：回転した図形</h2><p>図形を大きく傾けました。底辺や高さの向きを確かめて計算しましょう。</p>
-<div class="actions"><button class="btn" onclick="printSet(2)">第2回を印刷／PDF保存</button></div>
-<h2>第1回：基本の面積</h2><p>公式をそのまま使う問題です。</p>
-<div class="actions"><button class="btn" onclick="printSet(1)">第1回を印刷／PDF保存</button></div></div>
+<p class="muted">A4縦・1回12問（3列×4行）。新しいプリントから選べます。</p>
+<nav aria-label="練習プリント一覧" class="set-list">
+<h2>プリント一覧（新しい順）</h2>
+<div class="set-buttons">
+<button class="set-button" data-set="8" onclick="showSet(8)">第8回 <small>複合図形・逆算4問</small></button>
+<button class="set-button" data-set="7" onclick="showSet(7)">第7回 <small>面積・逆算の復習</small></button>
+<button class="set-button" data-set="6" onclick="showSet(6)">第6回 <small>逆算と単位</small></button>
+<button class="set-button" data-set="5" onclick="showSet(5)">第5回 <small>余計な長さ・複合図形</small></button>
+<button class="set-button" data-set="4" onclick="showSet(4)">第4回 <small>鈍角三角形・正方形の対角線</small></button>
+<button class="set-button" data-set="3" onclick="showSet(3)">第3回 <small>回転・余計な長さ</small></button>
+<button class="set-button" data-set="2" onclick="showSet(2)">第2回 <small>回転した図形</small></button>
+<button class="set-button" data-set="1" onclick="showSet(1)">第1回 <small>基本の面積</small></button>
+</div></nav>
+<div class="active-tools"><h2 id="current-title">第8回のプリント</h2><button class="btn" type="button" onclick="printSet(selectedSet)">選択中のプリントを印刷／PDF保存</button></div>
+</div>
 <section class="sheet" id="first-sheet" aria-label="第1回の問題プリント"><div class="sheet-heading"><h2>小5　面積の練習 ①</h2><span>名前：____________________</span></div>
 <p class="instructions">図の長さを使って、面積を求めましょう。答えには単位も書きましょう。</p>
 <div class="questions" id="questions"></div></section>
@@ -463,6 +471,17 @@ function eighthFigure(p){
 document.getElementById('questions8').innerHTML=items8.map((p,i)=>'<article class="question"><h3>'+(i+1)+'. '+p.kind+(p.inverse?' ★ '+p.inverse+'を求める':'')+'</h3>'+eighthFigure(p)+'<div class="formula">式：</div><div class="result">答え：________</div></article>').join('');
 document.getElementById('answers8').innerHTML=items8.map((p,i)=>'<div class="answer"><strong>'+(i+1)+'. '+p.answer+p.unit+(p.inverse?'':'²')+'</strong><br>'+p.expression+'</div>').join('');
 
-function printSet(n){document.body.classList.add('print-set-'+n);window.print();}
-window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4','print-set-5','print-set-6','print-set-7','print-set-8')});
+const sheetIds=['first-sheet','second-sheet','third-sheet','fourth-sheet','fifth-sheet','sixth-sheet','seventh-sheet','eighth-sheet'];
+let selectedSet=8;
+function showSet(n){
+ selectedSet=n;
+ sheetIds.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i+1===n));
+ document.querySelectorAll('.set-button').forEach(button=>{
+  if(Number(button.dataset.set)===n)button.setAttribute('aria-current','true');
+  else button.removeAttribute('aria-current');
+ });
+ document.getElementById('current-title').textContent='第'+n+'回のプリント';
+}
+function printSet(n){showSet(n);window.print();}
+showSet(8);
 </script></body></html>
