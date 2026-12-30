@@ -18,16 +18,19 @@ a{color:#244c3b}h1{margin:12px 0;font-size:clamp(25px,5vw,36px)}p{line-height:1.
 svg text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#242a31;font-size:11px}
 .answer-section{background:#fff;border-radius:14px;padding:20px 24px;margin-top:25px}
 .answer-section summary{cursor:pointer;font-weight:650}
-#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet{margin-top:36px}
-body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet),body.print-set-5 .sheet:not(#fifth-sheet),body.print-set-6 .sheet:not(#sixth-sheet),body.print-set-7 .sheet:not(#seventh-sheet){display:none}
+#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet,#eighth-sheet{margin-top:36px}
+body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet),body.print-set-5 .sheet:not(#fifth-sheet),body.print-set-6 .sheet:not(#sixth-sheet),body.print-set-7 .sheet:not(#seventh-sheet),body.print-set-8 .sheet:not(#eighth-sheet){display:none}
 .answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.answer{border-bottom:1px solid #ddd;padding:10px 2px;font-size:14px}
 @media(max-width:850px){.sheet{transform-origin:top left;width:210mm;max-width:none;zoom:.75}.answer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
 @page{size:A4 portrait;margin:0}
-@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet,#eighth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
 </style></head><body><main>
 <div class="screen-only"><a href="../">← 教材置き場</a><h1>小5 面積の練習プリント</h1>
 <p class="muted">正方形・長方形・平行四辺形・三角形・台形・ひし形。1回12問、A4縦1ページ（3列×4行）。</p>
+<h2>第8回：複合図形と逆算4問</h2>
+<p>三角形から三角形を引く問題を1問、面積から長さを求める問題を4問入れています。cm・m混在です。</p>
+<div class="actions"><button class="btn" onclick="printSet(8)">第8回を印刷／PDF保存</button></div>
 <h2>第7回：面積・逆算の復習</h2>
 <p>面積10問と逆算2問。m・cmの単位を答えまで書く練習です。逆算は平行四辺形の底辺と台形の高さです。</p>
 <div class="actions"><button class="btn" onclick="printSet(7)">第7回を印刷／PDF保存</button></div>
@@ -81,6 +84,11 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 <p class="instructions">面積を求めましょう。★は面積から長さを求める問題です。答えには単位も書きましょう。</p>
 <div class="questions" id="questions7"></div></section>
 <section class="answer-section screen-only"><details><summary>第7回の答えを開く</summary><div class="answer-grid" id="answers7"></div></details></section>
+<section class="sheet" id="eighth-sheet" aria-label="第8回の問題プリント">
+<div class="sheet-heading"><h2>小5　面積の練習 ⑧</h2><span>名前：____________________</span></div>
+<p class="instructions">面積を求めましょう。★は面積から長さを求めます。答えには単位も書きましょう。</p>
+<div class="questions" id="questions8"></div></section>
+<section class="answer-section screen-only"><details><summary>第8回の答えを開く</summary><div class="answer-grid" id="answers8"></div></details></section>
 </main>
 <script>
 const items=[
@@ -409,6 +417,52 @@ const items7=[
 document.getElementById('questions7').innerHTML=items7.map((p,i)=>'<article class="question"><h3>'+(i+1)+'. '+p.kind+(p.inverse?' ★ '+p.inverse+'を求める':'')+'</h3>'+sixthFigure(p)+'<div class="formula">式：</div><div class="result">答え：________</div></article>').join('');
 document.getElementById('answers7').innerHTML=items7.map((p,i)=>'<div class="answer"><strong>'+(i+1)+'. '+p.answer+p.unit+(p.inverse?'':'²')+'</strong><br>'+p.expression+'</div>').join('');
 
+
+const items8=[
+ {kind:'長方形',unit:'cm',w:14,h:5,answer:70,expression:'14 × 5'},
+ {kind:'平行四辺形',unit:'m',b:12,h:6,area:72,inverse:'高さ',answer:6,expression:'72 ÷ 12'},
+ {kind:'三角形',unit:'cm',b:16,h:4,answer:32,expression:'16 × 4 ÷ 2'},
+ {kind:'台形',unit:'m',top:8,bottom:15,h:4,area:46,inverse:'上底',answer:8,expression:'46 × 2 ÷ 4 − 15'},
+ {kind:'ひし形',unit:'cm',d1:18,d2:6,answer:54,expression:'18 × 6 ÷ 2'},
+ {kind:'正方形',unit:'m',s:9,answer:81,expression:'9 × 9'},
+ {kind:'三角形の差',unit:'cm',b:20,hBig:14,hSmall:6,answer:80,expression:'20 × (14 − 6) ÷ 2'},
+ {kind:'台形',unit:'cm',top:7,bottom:13,h:8,answer:80,expression:'(7 ＋ 13) × 8 ÷ 2'},
+ {kind:'長方形',unit:'m',w:6,h:7,area:42,inverse:'横',answer:6,expression:'42 ÷ 7'},
+ {kind:'対角線が直角の四角形',unit:'cm',d1:12,d2:10,answer:60,expression:'12 × 10 ÷ 2'},
+ {kind:'2つの三角形',unit:'m',b:8,h1:5,h2:7,answer:48,expression:'8 × (5 ＋ 7) ÷ 2'},
+ {kind:'三角形',unit:'cm',b:12,h:9,area:54,inverse:'底辺',answer:12,expression:'54 × 2 ÷ 9'}
+];
+function eighthFigure(p){
+ if(!p.inverse&&p.kind!=='三角形の差')return sixthFigure(p);
+ const v=[],U=p.unit;
+ const poly=a=>v.push('<polygon points="'+a.map(q=>q.join(',')).join(' ')+'" fill="#eaf1ea" stroke="#25362c" stroke-width="1.6"/>');
+ const line=(a,b,d=false)=>v.push('<path d="M'+a.join(' ')+' L'+b.join(' ')+'" fill="none" stroke="#43564a" stroke-width="1.1"'+(d?' stroke-dasharray="3 3"':'')+'/>');
+ const txt=(x,y,z)=>v.push('<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round">'+z+'</text>');
+ const ra=(x,y)=>v.push('<path d="M'+x+' '+(y-9)+'h9v9" fill="none" stroke="#627368" stroke-width="1"/>');
+ if(p.kind==='平行四辺形'){
+  poly([[33,101],[151,101],[170,28],[52,28]]);line([52,28],[52,101],true);ra(52,101);
+  txt(100,115,p.b+U);txt(72,64,'？');txt(116,16,'面積 '+p.area+U+'²');
+ }else if(p.kind==='台形'){
+  poly([[32,102],[171,102],[136,30],[74,30]]);line([74,30],[74,102],true);ra(74,102);
+  txt(106,17,'？');txt(102,116,p.bottom+U);txt(89,65,p.h+U);txt(165,17,'面積 '+p.area+U+'²');
+ }else if(p.kind==='長方形'){
+  poly([[39,30],[158,30],[158,101],[39,101]]);
+  txt(100,115,'？');txt(178,66,p.h+U);txt(101,17,'面積 '+p.area+U+'²');
+ }else if(p.kind==='三角形'){
+  poly([[29,103],[169,103],[90,23]]);line([90,23],[90,103],true);ra(90,103);
+  txt(100,117,'？');txt(104,64,p.h+U);txt(119,16,'面積 '+p.area+U+'²');
+ }else if(p.kind==='三角形の差'){
+  // 共通の底辺を持つ、外側の大三角形から内側の小三角形を引いた色付き領域。
+  poly([[28,104],[100,14],[172,104]]);
+  v.push('<polygon points="28,104 100,66 172,104" fill="white" stroke="#25362c" stroke-width="1.5"/>');
+  line([100,14],[100,104],true);ra(100,104);
+  txt(100,119,p.b+U);txt(118,36,p.hBig+U);txt(117,87,p.hSmall+U);
+ }
+ return '<svg class="diagram" viewBox="0 0 200 132" role="img" aria-label="'+p.kind+'の図">'+v.join('')+'</svg>';
+}
+document.getElementById('questions8').innerHTML=items8.map((p,i)=>'<article class="question"><h3>'+(i+1)+'. '+p.kind+(p.inverse?' ★ '+p.inverse+'を求める':'')+'</h3>'+eighthFigure(p)+'<div class="formula">式：</div><div class="result">答え：________</div></article>').join('');
+document.getElementById('answers8').innerHTML=items8.map((p,i)=>'<div class="answer"><strong>'+(i+1)+'. '+p.answer+p.unit+(p.inverse?'':'²')+'</strong><br>'+p.expression+'</div>').join('');
+
 function printSet(n){document.body.classList.add('print-set-'+n);window.print();}
-window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4','print-set-5','print-set-6','print-set-7')});
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-set-1','print-set-2','print-set-3','print-set-4','print-set-5','print-set-6','print-set-7','print-set-8')});
 </script></body></html>
