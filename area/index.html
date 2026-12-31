@@ -495,12 +495,9 @@ const items9=[
 function ninthFigure(p){
  let svg;
  if(p.kind==='台形' && p.inverse==='下底'){
-  svg=sixthFigure({...p,inverse:'高さ'});
-  // 下底を求める：下側に？、高さには既知の寸法を表示
-  svg=svg.replace('>'+p.bottom+p.unit+'</text>','>？</text>')
-         .replace('>？</text>','>？</text>');
-  // 元の高さ？を戻す。下底？は残す。
-  svg=svg.replace('x="90" y="67">？</text>','x="90" y="67">'+p.h+p.unit+'</text>');
+  // 台形の高さは既知。下底の寸法だけを？に置き換える。
+  svg=sixthFigure({...p,inverse:undefined});
+  svg=svg.replace(/(<text x="103" y="116"[^>]*>)[^<]*(<\/text>)/,'$1？$2');
  }else if(p.inverse)svg=eighthFigure(p);
  else svg=sixthFigure(p);
  if(p.extra===undefined)return svg;
