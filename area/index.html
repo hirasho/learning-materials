@@ -18,13 +18,13 @@ a{color:#244c3b}h1{margin:12px 0;font-size:clamp(25px,5vw,36px)}p{line-height:1.
 svg text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#242a31;font-size:11px}
 .answer-section{background:#fff;border-radius:14px;padding:20px 24px;margin-top:25px}
 .answer-section summary{cursor:pointer;font-weight:650}
-#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet,#eighth-sheet,#ninth-sheet,#tenth-sheet,#eleventh-sheet{margin-top:36px}
+#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet,#eighth-sheet,#ninth-sheet,#tenth-sheet,#eleventh-sheet,#twelfth-sheet{margin-top:36px}
 body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sheet),body.print-set-3 .sheet:not(#third-sheet),body.print-set-4 .sheet:not(#fourth-sheet),body.print-set-5 .sheet:not(#fifth-sheet),body.print-set-6 .sheet:not(#sixth-sheet),body.print-set-7 .sheet:not(#seventh-sheet),body.print-set-8 .sheet:not(#eighth-sheet){display:none}
 .answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.answer{border-bottom:1px solid #ddd;padding:10px 2px;font-size:14px}
 @media(max-width:850px){.sheet{transform-origin:top left;width:210mm;max-width:none;zoom:.75}.answer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.sheet{zoom:.48}.answer-grid{grid-template-columns:1fr}}
 @page{size:A4 portrait;margin:0}
-@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet,#eighth-sheet,#ninth-sheet,#tenth-sheet,#eleventh-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
+@media print{html,body{background:white}#second-sheet,#third-sheet,#fourth-sheet,#fifth-sheet,#sixth-sheet,#seventh-sheet,#eighth-sheet,#ninth-sheet,#tenth-sheet,#eleventh-sheet,#twelfth-sheet{margin-top:0}main{padding:0;margin:0;max-width:none}.screen-only{display:none!important}.sheet{width:210mm;height:297mm;min-height:0;max-height:297mm;margin:0;padding:14mm 9mm 10mm;box-shadow:none;zoom:1;transform:none;break-after:page}.questions{height:249mm}.answer-section{display:none!important}}
 
 /* 画面には選択中の1回だけ表示する */
 .sheet,.sheet + .answer-section{display:none}
@@ -47,6 +47,7 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 <nav aria-label="練習プリント一覧" class="set-list">
 <h2>プリント一覧（新しい順）</h2>
 <div class="set-buttons">
+<button class="set-button" data-set="12" onclick="showSet(12)">第12回 <small>L字形の長さ探し・長方形＋三角形</small></button>
 <button class="set-button" data-set="11" onclick="showSet(11)">第11回 <small>L字形・使わない長さ・逆算</small></button>
 <button class="set-button" data-set="10" onclick="showSet(10)">第10回 <small>使わない長さ・逆算・複合図形</small></button>
 <button class="set-button" data-set="9" onclick="showSet(9)">第9回 <small>逆算・複合図形・使わない長さ</small></button>
@@ -59,7 +60,7 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 <button class="set-button" data-set="2" onclick="showSet(2)">第2回 <small>回転した図形</small></button>
 <button class="set-button" data-set="1" onclick="showSet(1)">第1回 <small>基本の面積</small></button>
 </div></nav>
-<div class="active-tools"><h2 id="current-title">第11回のプリント</h2><button class="btn" type="button" onclick="printSet(selectedSet)">選択中のプリントを印刷／PDF保存</button></div>
+<div class="active-tools"><h2 id="current-title">第12回のプリント</h2><button class="btn" type="button" onclick="printSet(selectedSet)">選択中のプリントを印刷／PDF保存</button></div>
 </div>
 <section class="sheet" id="first-sheet" aria-label="第1回の問題プリント"><div class="sheet-heading"><h2>小5　面積の練習 ①</h2><span>名前：____________________</span></div>
 <p class="instructions">図の長さを使って、面積を求めましょう。答えには単位も書きましょう。</p>
@@ -115,6 +116,11 @@ body.print-set-1 .sheet:not(#first-sheet),body.print-set-2 .sheet:not(#second-sh
 <p class="instructions">面積を求めましょう。★は長さを求めます。使わない長さにも注意し、答えには単位を書きましょう。</p>
 <div class="questions" id="questions11"></div></section>
 <section class="answer-section screen-only"><details><summary>第11回の答えを開く</summary><div class="answer-grid" id="answers11"></div></details></section>
+<section class="sheet" id="twelfth-sheet" aria-label="第12回の問題プリント">
+<div class="sheet-heading"><h2>小5　面積の練習 ⑫</h2><span>名前：____________________</span></div>
+<p class="instructions">図の面積を求めましょう。★は長さを求めます。使わない長さもあります。答えには単位を書きましょう。</p>
+<div class="questions" id="questions12"></div></section>
+<section class="answer-section screen-only"><details><summary>第12回の答えを開く</summary><div class="answer-grid" id="answers12"></div></details></section>
 </main>
 <script>
 const items=[
@@ -580,8 +586,48 @@ function eleventhFigure(p){
 document.getElementById('questions11').innerHTML=items11.map((p,i)=>'<article class="question"><h3>'+(i+1)+'. '+p.kind+(p.inverse?' ★ '+p.inverse+'を求める':'')+'</h3>'+eleventhFigure(p)+'<div class="formula">式：</div><div class="result">答え：________</div></article>').join('');
 document.getElementById('answers11').innerHTML=items11.map((p,i)=>'<div class="answer"><strong>'+(i+1)+'. '+p.answer+p.unit+(p.inverse?'':'²')+'</strong><br>'+p.expression+(p.extra===undefined?'':'（'+p.extra+p.unit+'は不要）')+'</div>').join('');
 
-const sheetIds=['first-sheet','second-sheet','third-sheet','fourth-sheet','fifth-sheet','sixth-sheet','seventh-sheet','eighth-sheet','ninth-sheet','tenth-sheet','eleventh-sheet'];
-let selectedSet=11;
+
+const items12=[
+ {kind:'長方形＋三角形',unit:'cm',w:10,h:6,roofH:4,answer:80,expression:'10 × 6 ＋ 10 × 4 ÷ 2',hint:'長方形60＋三角形20'},
+ {kind:'台形',unit:'m',top:7,bottom:13,h:5,extra:8,answer:50,expression:'(7 ＋ 13) × 5 ÷ 2'},
+ {kind:'平行四辺形',unit:'cm',b:12,h:7,area:84,inverse:'高さ',answer:7,expression:'84 ÷ 12'},
+ {kind:'長方形の切り欠き',unit:'cm',w:12,h:9,leftW:7,cutH:4,answer:88,expression:'12 × 9 − (12 − 7) × 4',hint:'欠けた横は12−7＝5cm'},
+ {kind:'ひし形',unit:'cm',d1:16,d2:8,answer:64,expression:'16 × 8 ÷ 2'},
+ {kind:'三角形',unit:'m',b:14,h:6,extra:10,answer:42,expression:'14 × 6 ÷ 2'},
+ {kind:'正方形',unit:'cm',s:9,answer:81,expression:'9 × 9'},
+ {kind:'三角形',unit:'cm',b:16,h:6,area:48,inverse:'高さ',answer:6,expression:'48 × 2 ÷ 16'},
+ {kind:'2つの三角形',unit:'m',b:10,h1:4,h2:6,answer:50,expression:'10 × (4 ＋ 6) ÷ 2'},
+ {kind:'台形',unit:'cm',top:8,bottom:14,h:6,extra:9,answer:66,expression:'(8 ＋ 14) × 6 ÷ 2'},
+ {kind:'長方形',unit:'m',w:9,h:7,area:63,inverse:'横',answer:9,expression:'63 ÷ 7'},
+ {kind:'平行四辺形',unit:'cm',b:11,h:8,extra:10,answer:88,expression:'11 × 8'}
+];
+function twelfthFigure(p){
+ const u=p.unit;
+ if(p.kind==='長方形＋三角形'){
+   return '<svg class="diagram" viewBox="0 0 200 132" role="img" aria-label="横10cm縦6cmの長方形の上に底辺10cm高さ4cmの三角形">'
+    +'<polygon points="40,49 100,12 160,49 160,110 40,110" fill="#eaf1ea" stroke="#25362c" stroke-width="1.7"/>'
+    +'<line x1="40" y1="49" x2="160" y2="49" stroke="#536b5c" stroke-dasharray="4 3" stroke-width="1.2"/>'
+    +'<line x1="100" y1="12" x2="100" y2="49" stroke="#536b5c" stroke-dasharray="3 3" stroke-width="1"/>'
+    +'<path d="M100 41h8v8" fill="none" stroke="#536b5c"/>'
+    +'<text x="113" y="31">4'+u+'</text><text x="177" y="81" text-anchor="middle">6'+u+'</text>'
+    +'<text x="100" y="123" text-anchor="middle">10'+u+'</text></svg>';
+ }
+ if(p.kind==='長方形の切り欠き'){
+   return '<svg class="diagram" viewBox="0 0 200 132" role="img" aria-label="幅12cm高さ9cmの長方形の右下が欠けたL字形。残った下辺7cm、欠けた部分の高さ4cm">'
+    +'<polygon points="36,20 164,20 164,69 111,69 111,109 36,109" fill="#eaf1ea" stroke="#25362c" stroke-width="1.7"/>'
+    +'<text x="100" y="12" text-anchor="middle">12'+u+'</text>'
+    +'<text x="16" y="66" text-anchor="middle">9'+u+'</text>'
+    +'<text x="73" y="122" text-anchor="middle">7'+u+'</text>'
+    +'<text x="133" y="94" text-anchor="middle">4'+u+'</text>'
+    +'</svg>';
+ }
+ return ninthFigure(p);
+}
+document.getElementById('questions12').innerHTML=items12.map((p,i)=>'<article class="question"><h3>'+(i+1)+'. '+p.kind+(p.inverse?' ★ '+p.inverse+'を求める':'')+'</h3>'+twelfthFigure(p)+'<div class="formula">式：</div><div class="result">答え：________</div></article>').join('');
+document.getElementById('answers12').innerHTML=items12.map((p,i)=>'<div class="answer"><strong>'+(i+1)+'. '+p.answer+p.unit+(p.inverse?'':'²')+'</strong><br>'+p.expression+(p.hint?'<br>'+p.hint:'')+(p.extra===undefined?'':'（'+p.extra+p.unit+'は不要）')+'</div>').join('');
+
+const sheetIds=['first-sheet','second-sheet','third-sheet','fourth-sheet','fifth-sheet','sixth-sheet','seventh-sheet','eighth-sheet','ninth-sheet','tenth-sheet','eleventh-sheet','twelfth-sheet'];
+let selectedSet=12;
 function showSet(n){
  selectedSet=n;
  sheetIds.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i+1===n));
@@ -592,5 +638,5 @@ function showSet(n){
  document.getElementById('current-title').textContent='第'+n+'回のプリント';
 }
 function printSet(n){showSet(n);window.print();}
-showSet(11);
+showSet(12);
 </script></body></html>
